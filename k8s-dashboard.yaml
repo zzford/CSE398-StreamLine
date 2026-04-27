@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: streamline-dashboard-deployment
+  labels:
+    app: streamline-dashboard
+spec:
+  replicas: 2  # This ensures High Availability (runs 2 instances at once)
+  selector:
+    matchLabels:
+      app: streamline-dashboard
+  template:
+    metadata:
+      labels:
+        app: streamline-dashboard
+    spec:
+      containers:
+      - name: streamline-dashboard
+        # This looks for the Docker image that was built
+        image: streamline-dashboard:latest 
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8501
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: streamline-dashboard-service
+spec:
+  type: LoadBalancer # Exposes the dashboard to the outside world
+  selector:
+    app: streamline-dashboard
+  ports:
+    - protocol: TCP
+      port: 8501
+      targetPort: 8501
