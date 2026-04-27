@@ -47,6 +47,13 @@ Verification of the running EC2 instance providing the centralized clinical deci
 ![Infrastructure Proof](https://github.com/ritzbizkit/StreamLine-Medical-IoT/blob/main/Infrastructure%20Proof.png?raw=true)
 
 
+### 4\. Clinician Dashboard
+
+The Clinician Dashboard lets medical personnel view the real-time triage data being collected from edge devices.
+
+![Dashboard Proof](https://github.com/zzford/CSE398-StreamLine/blob/main/Clinician%20Dashboard.png)
+
+
 ## Implementation Details
 
   * **Protocol:** MQTT (WSS/mTLS)
